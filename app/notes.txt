@@ -1,0 +1,26 @@
+step 1: request model.py
+
+    doubts: 
+        what is pydantic?
+        how this class testcaserequest is written
+
+step 2: create prompt template -> test_prompt.py
+    doubts: 
+        what is f"""?
+
+step 3: services/llm_services.py:
+    
+
+Step 4: .env
+    to generate api key: 
+        Go to:
+             https://platform.openai.com/api-keys
+        Login
+        Click:
+
+            Create new secret key
+        Copy it
+
+
+General doubts: 
+    what is the flow of my application, how each and every thing passes through pipeline, and how the final output is generated

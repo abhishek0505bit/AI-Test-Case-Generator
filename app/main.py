@@ -11,5 +11,5 @@ def home():
 
 @app.post("/generate-testcass")
 def generate_test_case(request:TestCaseRequest):
-    result = generate_test_cases(request.feature)
+    result = generate_test_cases(request.feature_description)
     return {"test cases": result}

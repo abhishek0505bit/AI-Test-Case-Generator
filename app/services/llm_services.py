@@ -2,6 +2,7 @@ import os
 import google.generativeai as genai
 from dotenv import load_dotenv
 from app.prompts.test_prompt import generate_prompt
+import json
 
 load_dotenv()
 
@@ -15,5 +16,16 @@ def generate_test_cases(feature: str):
     # for model in genai.list_models():
     #     print(model.name, " -> ", model.supported_generation_methods)
     response = model.generate_content(prompt)
+    raw_text = response.text
 
-    return response.text
+    try:
+        # Clean accidental markdown if any
+        cleaned = raw_text.replace("```json", "").replace("```", "").strip()
+
+        return json.loads(cleaned)
+
+    except Exception as e:
+        return {
+            "error": "Failed to parse LLM response",
+            "raw_output": raw_text
+        }
